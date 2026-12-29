@@ -1,5 +1,7 @@
 PASS: real Win32 entry point; Unicode references; portal; smart sorting; undo; twelve themes; detached native window; responsive rendering; rollup hover/pin/dock, five native shapes, adaptive small/large tiles and auto-fit, thirteen independent border styles, scale popup, inline rename/alias, settings font/tabs, optional animation/outline/clock, native drop, original files unchanged.
-30 cached 1000x680 frames: 84.74 ms total / 2.82 ms per frame.
+30 cached 1000x680 frames: 82.21 ms total / 2.74 ms per frame.
 
 PASS: real background worker detected arrival and deletion without manual refresh, actual type sorting, untouched original file bytes.
-21/21 Rust tests. Local migration from unavailable history sort to real last-modified descending confirmed; existing references and settings preserved. Autostart unchanged. Windows reboot not rerun.
+PASS: real Win32 scrollbar thumb dragged top/middle/end on 1000 synthetic entries; final item reachable, page click, no overlap, overflow hidden on one entry.
+PASS: local PNG/JPEG worker, different pixels, aspect-preserving render, disabled fallback, stale cache invalidation.
+23/23 Rust tests. Win32 drag thumb test with 1000 synthetic items, actual PNG/JPEG pixel and aspect verification, background arrival/deletion. Local upgrade retained settings and enabled previews only on the requested Downloads card. Windows reboot not rerun.

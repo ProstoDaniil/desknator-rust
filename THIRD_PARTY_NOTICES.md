@@ -55,3 +55,9 @@ Dependencies are obtained from crates.io; Cargo.lock pins all versions. Upstream
 | zlib-rs | 0.6.10 | Zlib | https://crates.io/crates/zlib-rs/0.6.10 |
 
 The nanoserde-derive 0.2.1 crate declares MIT and is from the exact same upstream VCS commit as nanoserde 0.2.1 (85623c43b0876c23797c6046c8dea18dafa4e7ae, path derive); its MIT text is included from that release.
+
+## Additional image decoding crates (0.6.2)
+- image-webp 0.2.5: MIT OR Apache-2.0 — https://crates.io/crates/image-webp/0.2.5
+- quick-error 2.0.1: MIT OR Apache-2.0 — https://crates.io/crates/quick-error/2.0.1
+- zune-core 0.5.6: MIT OR Apache-2.0 OR Zlib — https://crates.io/crates/zune-core/0.5.6
+- zune-jpeg 0.5.19: MIT OR Apache-2.0 OR Zlib — https://crates.io/crates/zune-jpeg/0.5.19

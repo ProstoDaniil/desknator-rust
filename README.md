@@ -39,7 +39,7 @@ Cards are ordinary top-level Win32 windows, not a desktop layer integrated into 
 
 Rust stable with Windows MSVC toolchain. Build: cargo build --release --locked; test: cargo test --release --locked. DeskNator.exe --smoke-ui runs a hidden Win32 synthetic demonstration and saves its images/report in the current folder without modifying real settings.
 
-Version 0.6.1 passed **21 Rust unit tests** and native GUI checks: hover/timer behavior, native window shapes, read-only Unicode file references, drop/undo, font scaling, close/reopen, real three-window linked movement, persisted links and independent unlinking, startup setting simulation and one-time Downloads portal creation. Actual local installation and startup registration were verified; real reboot itself was not rerun for this release. See TEST-RESULT.txt.
+Version 0.6.2 passed **23 Rust unit tests** and native GUI checks: hover/timer behavior, native window shapes, read-only Unicode file references, drop/undo, font scaling, close/reopen, real three-window linked movement, persisted links and independent unlinking, startup setting simulation and one-time Downloads portal creation. Actual local installation and startup registration were verified; real reboot itself was not rerun for this release. See TEST-RESULT.txt.
 
 ## License
 
@@ -50,3 +50,14 @@ GPL-3.0-only. Original branding/icon and UI; dependencies and upstream license t
 The card actions menu now exposes Automatic sorting and Auto categories. A pure live folder offers only meaningful filesystem criteria: name, last modified, extension/type, size and path. Older pure portals with unavailable launch-history or manual ordering migrate to last-modified descending; other settings are retained. The app sorts the display, never moves files.
 
 Visible expanded portals check directory metadata approximately every two seconds and refresh on change, with a periodic full metadata check about every ten seconds. Reopening requests a fresh snapshot; a background worker avoids enumerating the directory on the GUI thread. Up to four concurrent workers, no recursive scans. An actual synthetic file creation and deletion test passed without manual refresh.
+
+
+## 0.6.2 — image previews and scrollbar
+
+Enable Image previews per card under Items or in the card actions menu. Local PNG, JPEG and WebP files are supported; thumbnail requests are limited to visible rows, with at most two background decoders and 128 cached results in memory. Aspect ratios are preserved. Network, offline, reparse-point, oversized and unsupported files use the standard icon; no thumbnails are uploaded or saved in a disk cache. Optional setting defaults off.
+
+Cards with overflowing items now display an independent vertical scrollbar. Drag the thumb, click the track to move a page, or use the mouse wheel. The last full page stays reachable and the scrollbar is absent when all items fit.
+
+![Synthetic scroll example](docs/DeskNator-scroll-middle.png)
+
+![Synthetic image pixels and aspect ratio](docs/DeskNator-thumbnail-synthetic.png)
