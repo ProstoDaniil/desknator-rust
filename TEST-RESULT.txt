@@ -1,0 +1,4 @@
+PASS: real Win32 entry point; Unicode references; portal; smart sorting; undo; twelve themes; detached native window; responsive rendering; rollup hover/pin/dock, five native shapes, adaptive small/large tiles and auto-fit, thirteen independent border styles, scale popup, inline rename/alias, settings font/tabs, optional animation/outline/clock, native drop, original files unchanged.
+30 cached 1000x680 frames: 81.74 ms total / 2.72 ms per frame.
+
+19/19 Rust tests; actual native three-window linked movement, persistence, unlink; automatic Downloads portal unit test; startup toggle simulation; config and registry untouched during smoke. Installed 0.6.0 and per-user Run enabled explicitly for this installation; exact executable path verified. Windows reboot not rerun.
