@@ -39,8 +39,14 @@ Cards are ordinary top-level Win32 windows, not a desktop layer integrated into 
 
 Rust stable with Windows MSVC toolchain. Build: cargo build --release --locked; test: cargo test --release --locked. DeskNator.exe --smoke-ui runs a hidden Win32 synthetic demonstration and saves its images/report in the current folder without modifying real settings.
 
-Version 0.6.0 passed **19 Rust unit tests** and native GUI checks: hover/timer behavior, native window shapes, read-only Unicode file references, drop/undo, font scaling, close/reopen, real three-window linked movement, persisted links and independent unlinking, startup setting simulation and one-time Downloads portal creation. Actual local installation and startup registration were verified; real reboot itself was not rerun for this release. See TEST-RESULT.txt.
+Version 0.6.1 passed **21 Rust unit tests** and native GUI checks: hover/timer behavior, native window shapes, read-only Unicode file references, drop/undo, font scaling, close/reopen, real three-window linked movement, persisted links and independent unlinking, startup setting simulation and one-time Downloads portal creation. Actual local installation and startup registration were verified; real reboot itself was not rerun for this release. See TEST-RESULT.txt.
 
 ## License
 
 GPL-3.0-only. Original branding/icon and UI; dependencies and upstream license texts are listed in THIRD_PARTY_NOTICES.md and licenses/. Windows icons/fonts are supplied by the operating system, not redistributed.
+
+## 0.6.1 — live folder automatic sorting
+
+The card actions menu now exposes Automatic sorting and Auto categories. A pure live folder offers only meaningful filesystem criteria: name, last modified, extension/type, size and path. Older pure portals with unavailable launch-history or manual ordering migrate to last-modified descending; other settings are retained. The app sorts the display, never moves files.
+
+Visible expanded portals check directory metadata approximately every two seconds and refresh on change, with a periodic full metadata check about every ten seconds. Reopening requests a fresh snapshot; a background worker avoids enumerating the directory on the GUI thread. Up to four concurrent workers, no recursive scans. An actual synthetic file creation and deletion test passed without manual refresh.
