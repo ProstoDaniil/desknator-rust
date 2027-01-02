@@ -1,1 +1,1 @@
-fn main(){let mut r=winresource::WindowsResource::new();r.set_icon("assets/icon.ico");r.set("ProductName","DeskNator");r.set("FileDescription","DeskNator desktop organizer");r.set("ProductVersion","0.6.2");r.compile().expect("Windows resource compiler");}
+fn main(){let mut r=winresource::WindowsResource::new();r.set_icon("assets/icon.ico");r.set("ProductName","DeskNator");r.set("FileDescription","DeskNator desktop organizer");r.set("ProductVersion","0.6.3");r.compile().expect("Windows resource compiler");}

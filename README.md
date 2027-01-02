@@ -13,8 +13,11 @@
 - Drop Windows files, folders or shortcuts into a group; use a live **read-only folder portal** instead of copying them. The default Downloads card uses Windows Known Folder resolution, including redirected folders. Folder portals show immediate entries (up to 2048), with refresh and metadata sorting.
 - Quick Tiles / List / Details switching, icon and label size, grid spacing, automatic tile sizing and fit-to-content, search, categories, favorite references, sorting and manual aliases.
 - 12 original theme palettes, custom colors and opacity, 5 native card shapes, 13 border styles with optional animated effects and adjustable color/thickness, independent accent strip, 30 selectable system symbols, icon-only title, configurable fonts and clocks (12/24 hour, automatic or manual scaling).
-- RU/EN interface; undo up to 20 configuration changes in the session; local settings and backup. One process, optional always-on-top, configurable hotkeys and per-user Windows login startup.
+- English-first interface with a visible RU/EN switch. Language choice is saved locally, and existing configurations keep their language and custom labels; undo up to 20 configuration changes in the session; local settings and backup. One process, optional always-on-top, configurable hotkeys and per-user Windows login startup.
 
+![Expanded and collapsed — real synthetic renders](docs/DeskNator-expanded-vs-collapsed-EN.png)
+
+The same 350 px-wide card measures 310 px expanded and 40 px collapsed (87.1% less height in this demo).
 ![Expanded card](docs/DeskNator-rollup-expanded.png)
 ![Compact header](docs/DeskNator-clock-narrow.png)
 ![Card settings](docs/DeskNator-settings-appearance.png)
@@ -39,7 +42,7 @@ Cards are ordinary top-level Win32 windows, not a desktop layer integrated into 
 
 Rust stable with Windows MSVC toolchain. Build: cargo build --release --locked; test: cargo test --release --locked. DeskNator.exe --smoke-ui runs a hidden Win32 synthetic demonstration and saves its images/report in the current folder without modifying real settings.
 
-Version 0.6.2 passed **23 Rust unit tests** and native GUI checks: hover/timer behavior, native window shapes, read-only Unicode file references, drop/undo, font scaling, close/reopen, real three-window linked movement, persisted links and independent unlinking, startup setting simulation and one-time Downloads portal creation. Actual local installation and startup registration were verified; real reboot itself was not rerun for this release. See TEST-RESULT.txt.
+Version 0.6.3 RC passed **24 Rust unit tests** and native GUI checks: hover/timer behavior, native window shapes, read-only Unicode file references, drop/undo, font scaling, close/reopen, real three-window linked movement, persisted links and independent unlinking, startup setting simulation and one-time Downloads portal creation. 0.6.3 was verified only in a synthetic profile; no existing user configuration, installation or startup registration was changed. See TEST-RESULT.txt.
 
 ## License
 
@@ -51,6 +54,10 @@ The card actions menu now exposes Automatic sorting and Auto categories. A pure 
 
 Visible expanded portals check directory metadata approximately every two seconds and refresh on change, with a periodic full metadata check about every ten seconds. Reopening requests a fresh snapshot; a background worker avoids enumerating the directory on the GUI thread. Up to four concurrent workers, no recursive scans. An actual synthetic file creation and deletion test passed without manual refresh.
 
+
+## 0.6.3 — English-first UI
+
+Fresh profiles use English. The visible RU/EN switch persists the selected language. Existing preferences and user-defined names are preserved. Native dialog labels and statuses now follow the selected language.
 
 ## 0.6.2 — image previews and scrollbar
 

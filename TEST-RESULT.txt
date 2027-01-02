@@ -1,7 +1,12 @@
+DeskNator 0.6.3 RC — verification (English-first localization)
+PASS 24/24 Rust unit tests, including fresh model defaults, persisted RU→EN and exact preservation of user-defined group names, old/new pristine starter migration.
+PASS built-in real Win32 entry point --smoke-ui, isolated synthetic profile, offscreen renders EN and RU through the actual app renderer; no installed profile or startup registry changed. Verified visually that EN and RU main controls fit after shortening RU sidebar label. File names and custom group names remain user content and are not translated automatically.
 PASS: real Win32 entry point; Unicode references; portal; smart sorting; undo; twelve themes; detached native window; responsive rendering; rollup hover/pin/dock, five native shapes, adaptive small/large tiles and auto-fit, thirteen independent border styles, scale popup, inline rename/alias, settings font/tabs, optional animation/outline/clock, native drop, original files unchanged.
-30 cached 1000x680 frames: 82.21 ms total / 2.74 ms per frame.
+30 cached 1000x680 frames: 105.85 ms total / 3.53 ms per frame.
 
 PASS: real background worker detected arrival and deletion without manual refresh, actual type sorting, untouched original file bytes.
 PASS: real Win32 scrollbar thumb dragged top/middle/end on 1000 synthetic entries; final item reachable, page click, no overlap, overflow hidden on one entry.
 PASS: local PNG/JPEG worker, different pixels, aspect-preserving render, disabled fallback, stale cache invalidation.
-23/23 Rust tests. Win32 drag thumb test with 1000 synthetic items, actual PNG/JPEG pixel and aspect verification, background arrival/deletion. Local upgrade retained settings and enabled previews only on the requested Downloads card. Windows reboot not rerun.
+Small tile: 98x57 px; Large tile: 236x169 px; Manual panel: 350x310 px; Auto-fit panel: 332x348 px
+
+ProductVersion/FileVersion verified: 0.6.3. No real user desktop snapshot or installation test. Actual app render comparison: 350x310 expanded, 350x40 collapsed (87.1% less height).
